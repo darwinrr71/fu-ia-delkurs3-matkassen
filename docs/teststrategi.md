@@ -1,116 +1,131 @@
-# Teststrategi – kompletterat utkast
+# Teststrategi för Matkassen
+
+Underlag: D3-F1 del 2–4, särskilt Verksamhetens svar och Arbete 1; kursprojektet sida 2–4; krav/user-stories.md; openapi.yaml. Videobilderna för dessa avsnitt har granskats, ljudet är inte fullständigt verifierat. V1–V8 kommer från lärarens material. Riskpoäng är bedömningar, inte mätningar.
+
+Urval: 15 risker och 24 prioriterade testfall/grupper, varav T3-18 är en statisk granskning. En grupp kan innehålla flera gränsvärden; antal är inte antal automatiska testkörningar. Det tidigare underlaget med 20 risker och 62 förslag bevaras i säkerhetskopian. Inga fel rättas och inga tester körs här.
+
+## Verksamhetens åtta punkter
+
+| Punkt | Underlag från D3-F1 | Risker | Urval |
+| --- | --- | --- | --- |
+| V1 | Svensk tid året runt; schemalagd plocklista måndag 00.00, endast listade order packas. | R1,R14 | T1-06, T1-11, T4-01–02 |
+| V2 | 114 55 ska godtas och sparas som 11455. De flesta skriver med mellanslag. | R3 | T3-14 |
+| V3 | Enordsnamn, dubbelnamn och flerdelade efternamn förekommer. | R7 | T3-12; OSÄKER |
+| V4 | Priserna inkluderar moms; momsandel = belopp × 12 / 112. | R15 | T2-18 |
+| V5 | Två snabbkassar är vanligast: 800 kr och fri frakt. | R2 | T2-18, T2-05 |
+| V6 | Allergier är känsliga; får inte hamna i loggar, testdata eller meddelande till fel person. | R6 | T3-18 |
+| V7 | Extern betaltjänst kan vara långsam eller inte svara; ingen dubbel debitering. | R9,R18 | T1-09, T1-15 |
+| V8 | Cirka en tredjedel av veckans beställningar kommer de sista två timmarna på söndagen. | R1,R17 | T1-06; R17 |
 
 ## Riskmatris
 
-Skala: sannolikhet (S) och konsekvens (K) 1–3; värde = S × K. R1–R8 är Codex identifierade förslag. R9–R13 kommer från granskningen med stöd av ChatGPT. Ingen risk nedan är verksamhetsbekräftad.
+S = sannolikhet, K = konsekvens, V = S × K (1–3 för S och K).
 
-| Risk-id | Riskbeskrivning | Kategori | S | K | Värde | Motivering | Kravreferens | Ursprung |
-|---|---|---|---:|---:|---:|---|---|---|
-| R1 | Fel bryttidsgräns tillåter/stoppar köp eller avbokning vid fel tid. | Teknik | 3 | 3 | 9 | Tidsgränsen styr köp och återbetalning; kravets exakta ögonblick behöver preciseras. | US-1.3, US-4.1–2 | Codex |
-| R9 | Beställning skapas trots att betaltjänsten inte svarar. | Teknik | 2 | 3 | 6 | Kunden kan sakna fungerande betalning samtidigt som systemet registrerar order. | US-1.4 | Granskning med stöd av ChatGPT |
-| R10 | Återbetalning genomförs flera gånger vid upprepad avbokning. | Data | 2 | 3 | 6 | Dubbel återbetalning orsakar ekonomisk förlust; kravet uttryckligen säger att ingen ny återbetalning görs. | US-4.3 | Granskning med stöd av ChatGPT |
-| R13 | Återbetalning eller avisering uteblir vid avbokning. | Teknik | 2 | 3 | 6 | Kunden kan bli debiterad trots avbokning eller sakna besked om ändringen. | US-4.1 | Granskning med stöd av ChatGPT |
-| R14 | En betald beställning försvinner av misstag från kökets plocklista. | Data | 2 | 3 | 6 | Kunden har betalat men riskerar att inte få sin matkasse. | OpenAPI, GET /plocklista | Egen observation |
-| R2 | Fel pris, rabatt, frakt eller moms debiteras. | Data | 2 | 3 | 6 | Pengafel påverkar varje kvitto och betalning. | US-2.1–7 | Codex |
-| R3 | Felaktigt postnummer godtas eller giltigt postnummer avvisas. | Data | 2 | 3 | 6 | Leveransadressens format och område styr om kunden kan få leverans. | US-3.1–3 | Codex |
-| R4 | Dubblettkonto skapas vid e-post med annan skiftlägesvariant. | Data | 2 | 2 | 4 | Kravet förbjuder återanvänd e-post; normalisering är inte specificerad. | US-3.4 | Codex |
-| R5 | Ogiltigt namn eller e-post registreras trots krav. | Data | 2 | 2 | 4 | Saknade/ogiltiga uppgifter ska avvisas med angivna fel. | US-3.2 | Codex |
-| R11 | Ogiltigt antal matkassar godtas. | Data | 2 | 2 | 4 | Gränserna 1–3 är explicita och fel kan leda till felaktig debitering/packning. | US-1.2 | Granskning med stöd av ChatGPT |
-| R12 | Beställning skapas för en kund som inte finns. | Data | 1 | 3 | 3 | Kravet kräver avvisning; sådan order saknar giltig kund och leveransmottagare. | US-1.5 | Granskning med stöd av ChatGPT |
-| R6 | Allergiinformation tappas eller används fel vid packning. | Säkerhet | 1 | 3 | 3 | Allergier ska bara användas för rätt packning; felaktig hantering kan påverka kunden. | US-3.5 | Codex |
-| R7 | Etiketten visar fel personnamn eller postnummer. | Användning | 1 | 3 | 3 | Fel etikett kan leda till fel leverans eller packning. | US-3.6 | Codex |
-| R8 | Kundnummer saknas eller återanvänds. | Teknik | 1 | 2 | 2 | Kravet säger att kunden får ett kundnummer men definierar inte format eller unikhetsperiod. | US-3.1 | Codex |
+| Risk-id | Riskbeskrivning | Kategori | S | K | Värde | Motivering | Kravreferens | Källa |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | Fel bryttid för beställning eller avbokning | Teknik | 3 | 3 | 9 | Svensk sommar-/vintertid, plocklistan vid midnatt och söndagens topp gör tidsfelet kritiskt. | US-1.3, US-4.1–2; V1, V8 | Agenten; Verksamheten |
+| R2 | Fel pris, rabatt eller frakt | Data | 3 | 3 | 9 | Två snabbkassar är vanligast och kostar exakt 800 kr; fel frakt träffar ofta. Konsekvens 3 behålls för samlad betalningsrisk. | US-2.1–5, 7; V5 | Agenten; Verksamheten |
+| R3 | Giltigt postnummer avvisas eller ogiltigt godtas | Data | 3 | 3 | 9 | De flesta skriver postnummer med mellanslag. Fel kan hindra eller styra leverans fel. | US-3.1–3; V2 | Agenten; Verksamheten |
+| R15 | Fel momsandel på kvittot | Data | 3 | 3 | 9 | Samma beräkning används för varje kvitto. F1 anger 12/112, inte 12 procent av totalen. | US-2.6–7; V4 | Verksamheten; Kravet |
+| R6 | Allergiuppgifter används fel eller exponeras | Säkerhet | 2 | 3 | 6 | Fel packning kan skada kunden; V6 förbjuder exponering i loggar, testdata och fel meddelande. | US-3.5; V6 | Agenten; Verksamheten |
+| R7 | Fel initial, efternamn eller postnummer på etiketten | Användning | 2 | 3 | 6 | Flera namnformer förekommer; fel etikett kan leda till fel leverans. | US-3.6; V3 | Agenten; Verksamheten |
+| R9 | Fel i samband med betalning och orderskapande | Teknik | 2 | 3 | 6 | Extern tjänst kan utebli; order utan betalningssvar eller debitering utan sparad order kan skada kunden. | US-1.4; V7; F1 del 2 | Agenten; Verksamheten |
+| R10 | Fel återbetalning, status eller avisering vid avbokning | Data | 2 | 3 | 6 | Dubbel eller utebliven återbetalning och uteblivet besked kan orsaka ekonomisk skada. | US-4.1,3 | Agenten |
+| R14 | Betald beställning saknas av misstag i plocklistan | Data | 2 | 3 | 6 | Kunden har betalat; det som saknas på listan packas inte. | OpenAPI GET /plocklista; V1 | Egen observation; Verksamheten |
+| R17 | Fel vid söndagens belastningstopp | Teknik | 2 | 3 | 6 | Cirka en tredjedel av veckans order kommer under de sista två timmarna. | US-1.1–4; V8 | Verksamheten |
+| R18 | Kunden debiteras två gånger för samma beställning | Data | 2 | 3 | 6 | Långsamt svar kan leda till upprepat betalningsförsök; dubbel debitering förbjuds. | V7 | Verksamheten |
+| R4 | Dubblettkonto vid återanvänd e-post | Data | 2 | 2 | 4 | Dubblett är förbjuden, men skiftläge och trimning är inte definierade. | US-3.4; OpenAPI | Agenten |
+| R5 | Fel kundregistrering eller kundnummer saknas | Data | 2 | 2 | 4 | Felaktiga uppgifter eller saknat id förhindrar korrekt kundregistrering. | US-3.1–2; OpenAPI | Agenten |
+| R11 | Ogiltig beställning godtas (antal eller okänd kund) | Data | 2 | 2 | 4 | Gränserna 1–3 och krav på befintlig kund är explicita. | US-1.2,5 | Agenten |
+| R19 | Fel kassenamn i listan | Användning | 1 | 1 | 1 | F1:s exempel: felet syns direkt och kan rättas enkelt. Ingen ny särskild testning prioriteras. | F1 del 2; OpenAPI GET /kassar | Kravet; F1 |
 
-## Testfall
+R8 ingår i R5; R12 i R11; R13 i R10; R16 i R6; R20 i R9. Ursprungliga id och motiveringar finns i det sparade underlaget. De högsta riskvärdena behålls vid sammanslagning. V1–V8 förklarar prioriteringarna.
 
-Förväntade resultat härleds från kraven och `openapi.yaml`, aldrig från implementationen. Fraktregeln betyder 0 öre vid **80000 eller mer**; kravets värden 79999/80000/80001 är logiska gränsvärden, även där en kombination inte kan uppnås med publicerade kassar/koder. Testerna kan använda enhetsnivåns regelindata för att täcka sådana värden utan att hitta på en beställning eller rabattkod.
+## Prioriterade testfall
 
-| Testfalls-id | Riskreferens | Kravreferens | Indata | Bestämt förväntat resultat | Gränsvärde |
-|---|---|---|---|---|---|
-| T1-01 | R11 | US-1.2; OpenAPI | antal 0 | 400, `OGILTIGT_ANTAL`; ingen beställning | Nedanför minimum |
-| T1-02 | R11 | US-1.1–2; OpenAPI | antal 1; giltig registrerad kund, giltig kasse, beställningsbar leveransvecka och fungerande betaltjänst | HTTP 201; beställningen skapas med status `BETALD`; kunden får meddelande med leveransdagen | Minimum |
-| T1-03 | R11 | US-1.1; OpenAPI | antal 2; giltig registrerad kund, giltig kasse, beställningsbar leveransvecka och fungerande betaltjänst | HTTP 201; beställningen skapas med status `BETALD`; kunden får meddelande med leveransdagen | Inom intervallet |
-| T1-04 | R11 | US-1.1–2; OpenAPI | antal 3; giltig registrerad kund, giltig kasse, beställningsbar leveransvecka och fungerande betaltjänst | HTTP 201; beställningen skapas med status `BETALD`; kunden får meddelande med leveransdagen | Maximum |
-| T1-05 | R11 | US-1.2; OpenAPI | antal 4 | 400, `OGILTIGT_ANTAL`; ingen beställning | Över maximum |
-| T1-06 | R1 | US-1.1, US-1.3 | giltig kund, antal 1, leveransvecka, tid före bryttid | Betald beställning skapas och kunden får meddelande med leveransdag | Före bryttid |
-| T1-07 | R1 | US-1.3; OpenAPI | giltig order precis efter söndag 23.59 veckan före leverans | 409, `BRYTTID_PASSERAD` | Efter gräns |
-| T1-08 | R1 | US-1.3 | giltig order exakt söndag 23.59 | **OSÄKER:** uttrycket ”har passerat” avgör inte om exakt ögonblick ingår; fråga verksamheten | Exakt bryttid |
-| T1-09 | R9 | US-1.4; OpenAPI | giltig beställning, betaltjänst svarar inte | 502, `BETALTJANST_SVARAR_INTE`; ingen order skapas | Externt fel |
-| T1-10 | R12 | US-1.5; OpenAPI | beställning med okänt kund-id | 404, `KUND_SAKNAS`; ingen order skapas | Saknad kund |
-| T1-11 | R14 | OpenAPI, GET /plocklista | Tre betalda beställningar med olika beställnings-id för samma leveransvecka. Inga andra betalda beställningar finns för veckan. | HTTP 200. Plocklistan innehåller exakt tre beställningar med samma tre beställnings-id. | Ej tillämpligt |
-| T2-01 | R2 | US-2.1 | snabbkasse 40000 öre × 1 | Delsumma 40000 öre | Pris |
-| T2-02 | R2 | US-2.1 | vegokasse 54900 öre × 1 | Delsumma 54900 öre | Pris |
-| T2-03 | R2 | US-2.1 | familjekasse 69900 öre × 1 | Delsumma 69900 öre | Pris |
-| T2-04 | R2 | US-2.2, US-2.5 | Vegokasse × 2; kunden har ingen tidigare betald beställning; giltig rabattkod `VALKOMMEN20` | Delsumma 109800 öre; rabatt 21960 öre; frakt 0 öre; att betala 87840 öre. Rabatt dras från delsumman före frakt. | Efter rabatt 87840 |
-| T2-05 | R2 | US-2.5 | belopp efter rabatt 79999 öre | Frakt 5900 öre | Strax under fri-fraktgräns |
-| T2-06 | R2 | US-2.5 | belopp efter rabatt 80000 öre | Frakt 0 öre | Exakt fri-fraktgräns |
-| T2-07 | R2 | US-2.5 | belopp efter rabatt 80001 öre | Frakt 0 öre | Strax över fri-fraktgräns |
-| T2-08 | R2 | US-2.6 | belopp att betala 80000 öre | Momsdel 8571 öre (12 %, avrundat till närmaste öre) | Momsberäkning |
-| T2-09 | R2 | US-2.3 | VALKOMMEN20 och en tidigare betald beställning | 400, `RABATTKOD_BARA_FORSTA` | Första order redan använd |
-| T2-10 | R2 | US-2.4 | HOST10 använd 2026-12-31 | Koden gäller den dagen | Sista giltiga dag |
-| T2-11 | R2 | US-2.4 | HOST10 använd 2027-01-01 | 400, `RABATTKOD_UTGANGEN` | Dagen efter |
-| T2-12 | R2 | US-2.4 | SOMMAR15 använd 2026-08-31 | Koden gäller den dagen | Sista giltiga dag |
-| T2-13 | R2 | US-2.4 | SOMMAR15 använd 2026-09-01 | 400, `RABATTKOD_UTGANGEN` | Dagen efter |
-| T2-14 | R2 | US-2.7 | Isolerat testförslag för avrundningsregeln: regelindata som ger rabatt på 0,5 öre; inte en verklig beställning | Avrundning till närmaste öre enligt kravet; **OSÄKER** vilken mittpunktsregel som avses | Halvt öre |
-| T3-01 | R3,R5,R8 | US-3.1; OpenAPI POST /kunder | Namn `Anna Svensson`, `anna@example.com`, postnummer `11455` | 201, skapad kund med id | Prefix 11 |
-| T3-02 | R5 | US-3.2; OpenAPI | Tomt namn, i övrigt giltigt | 400, `NAMN_SAKNAS` | Tomt namn |
-| T3-03 | R5 | US-3.2; OpenAPI | E-post `anna.example.com` | 400, `OGILTIG_EPOST` | Ogiltig e-post |
-| T3-04 | R3 | US-3.2; OpenAPI | Postnummer `1145` | 400, `OGILTIGT_POSTNUMMER` | Fel längd |
-| T3-05 | R3 | US-3.2; OpenAPI | Postnummer `1145A` | 400, `OGILTIGT_POSTNUMMER` | Icke-siffra |
-| T3-06 | R3 | US-3.3 | Postnummer `09999` | 400, `UTANFOR_LEVERANSOMRADE` | Prefix under 10 |
-| T3-07 | R3 | US-3.3 | Postnummer `20000` | 400, `UTANFOR_LEVERANSOMRADE` | Prefix över 19 |
-| T3-08 | R3 | US-3.1, US-3.3 | Postnummer `10000` och `19999` | Båda godtas av områdesregeln om övriga uppgifter är giltiga | Prefix 10 och 19 |
-| T3-09 | R4 | US-3.4; OpenAPI | Registrera `anna@example.com`, registrera samma adress igen | Andra anropet 409, `EPOST_FINNS` | Exakt dubblett |
-| T3-10 | R4 | US-3.4 | Först `anna@example.com`, sedan `ANNA@example.com` | **OSÄKER:** krav anger samma adress men inte skiftlägesnormalisering | E-postvariant |
-| T3-11 | R6 | US-3.5; OpenAPI | Allergilista `['jordnöt']`, följ kundinformationen genom packningen | Allergin ska användas bara för att packa rätt kasse; exakt packningsutfall/representation **OSÄKER** | Valfritt fält |
-| T3-12 | R7 | US-3.6 | `Anna Svensson`, `11455` | Etikett `A. SVENSSON, 11455` | Exempel |
-| T3-13 | R7 | US-3.6 | Flera efternamnsdelar eller enordsnamn | **OSÄKER:** regel för vilket efternamn/initial saknas | Namnformat |
-| T4-01 | R1,R13 | US-4.1; OpenAPI | Betald order, avbokning före bryttid | HTTP 200, status `AVBOKAD`, belopp återbetalas och kunden får meddelande | Före bryttid |
-| T4-02 | R1 | US-4.2; OpenAPI | Betald order, avbokning efter bryttid | 409, `BRYTTID_PASSERAD` | Efter bryttid |
-| T4-03 | R10 | US-4.3; OpenAPI | Avboka samma redan avbokade order igen | Ingen ny återbetalning | Upprepad avbokning |
+Nivå fylls i efter D3-F2. Förutsätt giltiga övriga uppgifter och kontrollerad klocka/externa beroenden. Förväntade resultat kommer från krav, kontrakt och F1, inte koden.
 
-### Gränsvärden och uppnåelighet
+| Testfalls-id | Riskreferens | Riskvärde | Kravreferens | Nivå | Indata | Förväntat resultat | Gränsvärde |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T1-06 | R1 | 9 | US-1.1,3; V1,V8 | — | Giltig order till W03: 11/1 2026 23.58.59 respektive 12/1 00.00.01; till W28: 5/7 23.58.59 respektive 6/7 00.00.01 (svensk tid). | Före: HTTP 201, BETALD, meddelande om 13/1 respektive 7/7. Efter: 409 BRYTTID_PASSERAD, ingen order. | Före/efter, vinter/sommar |
+| T2-18 | R2,R15 | 9 | US-2.1,5–7; V4,V5 | — | Två snabbkassar utan rabatt; betald order. | Kvittot: delsumma 80000, rabatt 0, frakt 0, att betala 80000, moms 8571 öre. | Exakt 800 kr |
+| T2-01 | R2 | 9 | US-2.1 | — | Snabb × 1; vego × 2; familj × 3. | Delsumma 40000; 109800; 209700 öre respektive. | — |
+| T2-05 | R2 | 9 | US-2.5 | — | Regelindata efter rabatt 79999 / 80000 / 80001 öre. | Frakt 5900 / 0 / 0 öre respektive. | Under/exakt/över |
+| T2-20 | R2 | 9 | US-2.2,5 | — | Isolerad regel: delsumma 80000 öre, given rabattsats 20 %. | Rabatt 16000, efter rabatt 64000, frakt 5900, att betala 69900 öre. | Under efter rabatt |
+| T2-09 | R2 | 9 | US-2.3; F1 del 3; OpenAPI | — | VALKOMMEN20, kund med respektive utan tidigare betald order; övriga villkor giltiga. | Med tidigare order: 400 RABATTKOD_BARA_FORSTA. Utan: rabatt ges, order godtas (201); exakt rabattsats OSÄKER. | — |
+| T2-10 | R2 | 9 | US-2.4; OpenAPI | — | HOST10 31/12 2026 och 1/1 2027; SOMMAR15 31/8 och 1/9 2026; övriga villkor giltiga. | Sista giltiga dag: koden godtas (201). Dagen efter: 400 RABATTKOD_UTGANGEN. | Sista dag/dagen efter |
+| T2-19 | R2 | 9 | F1 del 3; OpenAPI | — | Okänd rabattkod; giltig order i övrigt. | HTTP 400 OKAND_RABATTKOD; ingen order. | — |
+| T3-08 | R3 | 9 | US-3.1,3; OpenAPI | — | 09999 / 10000 / 19999 / 20000; övriga uppgifter giltiga. | 400 UTANFOR_LEVERANSOMRADE / godtas / godtas / 400 UTANFOR_LEVERANSOMRADE enligt områdesregeln. | Båda områdesgränserna |
+| T3-14 | R3 | 9 | US-3.1–3; V2; OpenAPI | — | Giltig registrering med postnummer 114 55. | HTTP 201; sparat postnummer 11455. | Mellanslag |
+| T3-01 | R3,R5 | 9 | US-3.1; OpenAPI | — | Anna Svensson, anna@example.com, 11455; ny kund. | HTTP 201; kund skapad med id. | — |
+| T4-01 | R1,R10 | 9 | US-4.1; OpenAPI | — | Betald order, avbokning före bryttid. | HTTP 200; AVBOKAD; hela beloppet återbetalas och meddelande skickas. | Före |
+| T4-02 | R1 | 9 | US-4.2; OpenAPI | — | Betald order, avbokning efter bryttid. | HTTP 409 BRYTTID_PASSERAD; order förblir BETALD. | Efter |
+| T2-14 | R2 | 9 | US-2.7 | — | Isolerad regelindata: belopp 10,4 respektive 10,6 öre (inte verkliga beställningar). | 10 respektive 11 öre; exakt halvt öre lämnas OSÄKER. | Nära avrundningsgräns |
+| T1-09 | R9 | 6 | US-1.4; V7; OpenAPI | — | Giltig order; ersatt betaltjänst svarar inte. | HTTP 502 BETALTJANST_SVARAR_INTE; ingen order skapas. | — |
+| T1-11 | R14 | 6 | GET /plocklista; V1; US-4.1 | — | Tre betalda order med olika id i samma vecka; inga andra betalda där. Hämta listan, avboka sedan en före bryttid och hämta igen. | HTTP 200 båda gångerna; först exakt tre id, sedan exakt de två kvarvarande betalda id. | — |
+| T1-15 | R18 | 6 | V7 | — | Två betalningsförsök för samma order, kontrollerat ersatt beroende. | Högst en genomförd debitering; API-svar inte fastställt. | Upprepning |
+| T3-12 | R7 | 6 | US-3.6; V3 | — | Anna Svensson, 11455; skriv ut etikett. | A. SVENSSON, 11455. | — |
+| T3-18 | R6 | 6 | US-3.5; V6 | — | Granska fält och mottagare i packnings-, logg-, testdata- och aviseringsflöden utan allergiuppgifter. | Endast packningsändamål; inga allergiuppgifter i loggar/testdata eller till fel mottagare. Statisk granskning, inte dynamiskt testbevis. | — |
+| T4-03 | R10 | 6 | US-4.3 | — | Avboka redan avbokad order igen. | Ingen ny återbetalning. API-svar vid upprepning OSÄKER. | Upprepning |
+| T1-01 | R11 | 4 | US-1.1–2; OpenAPI | — | Antal 0 / 1 / 2 / 3 / 4; giltig kund, kasse, vecka, tid och betalning. | 0 och 4: 400 OGILTIGT_ANTAL, ingen order. 1–3: 201 BETALD, leveransmeddelande. | 0/1 och 3/4 |
+| T3-02 | R5 | 4 | US-3.2; OpenAPI | — | Separat: tomt namn respektive e-post anna.example.com; övriga fält giltiga. | HTTP 400 NAMN_SAKNAS respektive OGILTIG_EPOST; ingen kund skapas. | Tomt/ogiltigt |
+| T3-09 | R4 | 4 | US-3.4; OpenAPI | — | Registrera samma exempeladress två gånger. | Andra registreringen HTTP 409 EPOST_FINNS. | Dubblett |
+| T1-10 | R11 | 4 | US-1.5; OpenAPI | — | Okänt kund-id; giltig order i övrigt. | HTTP 404 KUND_SAKNAS; ingen order skapas. | — |
 
-- Antal: 0/1/3/4 testar valideringsgränser; 2 testar ett giltigt mellanvärde.
-- Bryttid: före/efter anges i US-1 och US-4; exakt söndag 23.59 har oklar inklusivitet. US-4 säger ”fram till bryttiden”, vilket talar för att gränsögonblicket kan ingå men specificerar inte tidszon/upplösning.
-- Fri frakt: 79999/80000/80001 är regelns gränsvärden. De är inte alla nödvändigtvis uppnåeliga som total efter rabatt med publicerade kassar och rabattkoder. De ska inte översättas till påhittade produkter/koder.
-- Rabattens mittpunktsavrundning: kravet säger närmaste öre men anger inte hantering av exakt halvt öre.
-- Postnummer: formatgräns fem siffror; områdesprefix 10 till 19 inklusive. Kravet säger inte uttryckligen om resten av de tre siffrorna valideras mot en officiell postnummerlista.
+## Det vi inte testar, och varför
 
-## Avgränsningar
+| Risk | Värde | Bortval och skäl |
+| --- | --- | --- |
+| R19 | 1 | Inget nytt riktat test av kassans namn. Synligt fel med låg konsekvens enligt F1. |
+| R17 | 6 | Kvantitativt belastningstest skjuts upp. V8 visar betydelsen men lastprofil, kapacitet och svarstidsmål saknas. |
+| R9 | 6 | Externa leverantörers interna system testas inte. Matkassens egna felutfall testas; kompensation vid debitering utan order och timeout är OSÄKER. |
+| R6,R7 | 6 | Inga verkliga allergiuppgifter i testdata; exakt packnings- och etikettregel för särskilda namnformer saknas. |
+| R4 | 4 | Ingen gissad regel för e-postnormalisering. |
 
-- Testförslagen täcker de fyra dokumenterade user stories och API-utfall som kontraktet beskriver. Funktioner/krav som inte finns i dessa stories, såsom kontoändring, historik, lagerhantering, faktisk leveransspårning och administratörsflöden, ingår inte.
-- Belastnings- och tillgänglighetstestning föreslås inte eftersom kapacitetsmål saknas.
-- Penetrationstestning och säkerhetscertifiering föreslås inte i denna kravbaserade strategi eftersom hotmodell och säkerhetskrav saknas; relevanta datahanteringsfrågor lämnas till verksamheten.
-- Persistens, återstart och återhämtning föreslås inte utan krav på lagring/livscykel.
-- Externa betaltjänst- och aviseringsintegrationer testas endast genom kravets lyckade/felande utfall; leverantörernas interna funktion testas inte.
-- Inga automatiska tester skapas här.
+Övriga upprepade testförslag ersätts av grupper med gemensamt syfte. Ogiltig vecka och okänt order-id är dokumenterade kontraktsfall som inte väljs för nya riktade tester nu (R1, värde 9; R10, värde 6): huvudflöden och bryttidsgränser prioriteras. Fullständig täckning av varje acceptanskriterium påstås inte. Penetrationstestning och externa system ligger utanför denna strategi utan särskilda krav. Schemaläggningen måndag 00.00 är verksamhetsunderlag; separat körning behöver granskas om den finns i kodbasen. Fraktgränser och avrundning använder logiska regelindata när verkliga beställningar inte kan ge värdet.
 
-## Agenten och verksamheten
+## Vad agenten hittade, och vad jag hittade
 
-- **Codex identifierade:** R1–R8.
-- **Granskning med stöd av ChatGPT:** R9–R13.
-- **Användarens egen observation:** R14, en betald beställning kan saknas i kökets plocklista. Riskbedömningen och T1-11 formulerades med stöd av ChatGPT och godkändes av användaren.
-- **Verksamhetsbekräftade risker:** inga hittills.
+Agenten tog fram R1–R8 och ytterligare kravbaserade förslag R9–R13. Verksamhetens åtta punkter styrde komplettering och prioritering; F1:s exempel gav ytterligare underlag. Min egen observation R14 är att en betald beställning kan saknas i plocklistan. V1 stärker betydelsen; jag påstår inte att verksamheten eller läraren inte kände till risken. Arbetets faktiska ursprung och granskning framgår av sessionsloggen.
 
 ## Frågor till verksamheten
 
-1. Är exakt söndag 23.59 inom beställnings-/avbokningsfönstret? Vilken tidszon och tidsupplösning gäller?
-2. Ska e-post trimmas och jämföras skiftlägesokänsligt vid dubblettkontroll? Kravet avgör inte detta.
-3. Vilka namnformat stöds (bindestreck, flera efternamn, enordsnamn), och vilken del räknas som efternamn på etiketten?
-4. Hur ska allergier styra packningen? Vilken minsta representation krävs för att visa att allergin endast används för packning?
-5. Finns fältlängder/teckenregler för namn, e-post och allergier? Valideras postnummer utöver fem siffror och prefix 10–19?
-6. Vilken avrundningsregel ska användas vid exakt halvt öre?
-7. För fraktgränsens artificiella regelindata: godkänns isolerade enhetstester av fraktregeln när beloppen inte kan bildas av nuvarande kassar/koder?
-8. Vid återbetalningsfel eller aviseringsfel under avbokning: ska orderstatus ändras, återförsök ske eller felet rapporteras? Kraven anger önskat lyckat utfall men inte felhanteringen.
-9. Bekräfta att `EPOST_FINNS` ska ge HTTP 409 enligt OpenAPI; felaktiga kunduppgifter ger 400 och saknad kund vid order ger 404 enligt kontraktet.
-10. US-4.3 säger att upprepad avbokning inte gör ny återbetalning, men anger inte API-status/svarsform vid andra anropet. Vad ska klienten få?
+### Svar från D3-F1 och återstående delar
 
-## Granskning av befintliga testförslag
+| Fråga | Svar och kvarstående oklarhet |
+| --- | --- |
+| Svensk tid? | Ja, sommar och vinter; plocklista måndag 00.00. V1. Exakt gränsögonblick och tidsupplösning återstår. |
+| Postnummer med mellanslag? | Ja, 114 55 sparas som 11455. V2. Officiell nummerlista och övriga format återstår. |
+| Vilka namnformer förekommer? | Enordsnamn, dubbelnamn och flerdelade efternamn. V3. Exakt etikettformat återstår. |
+| Momsformel? | Belopp × 12 / 112. V4. Exakt halvt öre är fortfarande OSÄKER. |
+| Frakt vid två snabbkassar? | 0 kr vid 800 kr utan rabatt. V5. |
+| Hur hanteras allergier? | Endast för rätt packning enligt US-3.5; inte i loggar/testdata/fel meddelande enligt V6. Exakt packningsrepresentation och verifiering återstår. |
+| Betaltjänst och dubbel debitering? | Kan vara långsam eller inte svara; aldrig dubbel debitering, V7. Timeout och kompensation vid genomförd debitering utan order återstår. |
+| Belastningstopp? | Sista två timmarna före bryttid, cirka en tredjedel av order, V8. Numeriskt kapacitetsmål och svarstid återstår. |
 
-- HTTP-status/felkoder i testfallen följer OpenAPI: kundskapande 201; kundvalidering 400; dubblett 409; saknad kund 404; ogiltig order 400; passerad bryttid 409; betaltjänstfel 502. OpenAPI saknar uttryckligt beteende för återbetalnings-/aviseringsfel och upprepad avboknings status.
-- Postnummerfallen `10000` och `19999` följer intervalltexten om prefix 10–19. Om övriga siffror måste finnas i en officiell nummerserie är OSÄKER.
-- Allergier ska enligt US-3.5 endast användas för rätt packning; strategin kräver därför inte att allergier syns på etikett eller kundkvitto.
-- Namnformatet för etiketten är bestämt endast enligt exemplet och beskrivningen (förnamnsinitial, efternamn versaler, postnummer); namn med flera delar är OSÄKER.
-- Dubblett av exakt e-post har explicit utfall. Trimning/skiftlägesnormalisering saknar krav och är OSÄKER.
-- R14:s observation och testförväntan är knutna till OpenAPI:s GET /plocklista. Testfallet förutsätter inte manuell radering.
+### Övriga frågor och kontraktsbesked
+
+- Vilka exakta rabattsatser gäller för respektive kod? Kodnamn och tidigare testförslag är inte i sig ett uttryckligt verksamhetssvar. Vilket postnummerformat är ogiltigt utöver V2 och områdesregeln?
+- Ska e-post trimmas eller jämföras skiftlägesokänsligt?
+- Vilka fältlängder och teckenregler gäller? Måste kund-id vara permanent unikt?
+- Kan logiska fraktgränser testas isolerat i befintlig kodbas? Exakt testbarhet granskas i F2.
+- Hur hanteras fel vid återbetalning/avisering, och vilket API-svar ges vid upprepad avbokning?
+- OpenAPI anger 409 för EPOST_FINNS, 400 för ogiltig kund och 404 för okänd kund vid order. Detta är redan besvarat av kontraktet, inte en öppen verksamhetsfråga.
+
+F1:s beslutstabell besvarar att rabatt ges med VALKOMMEN20 vid första beställningen; procentsatsen är fortfarande inte uttryckligen angiven. Nya frågor från agenten: ägarskap/behörighet vid order och avbokning, flera rabattkoder och aviseringsfel. OpenAPI anger redan 400 OGILTIG_VECKA och 404 BESTALLNING_SAKNAS. De behöver inte påhittade svar.
+
+## Användning av testplan-skillen
+
+| User story | Riskförslag | Testförslag |
+| --- | --- | --- |
+| US-1 | 5 | 13 |
+| US-2 | 7 | 17 |
+| US-3 | 6 | 13 |
+| US-4 | 5 | 9 |
+| Totalt | 23 | 52 |
+
+Fyra separata svar redovisades av studenten. De är agentförslag, inte unika risker eller körda tester. De granskades mot V1–V8, krav och API. Ingen ytterligare skillkörning krävs för detta urval.
+
+## Underlag i repot
+
+`docs/teststrategi.md`, `.agents/skills/testplan/SKILL.md`, `sessions/02-teststrategi.md`. Tidigare commit `fc1afed`; ny commit efter lokal kontroll. Mall sida 4 uppdateras efter installation.

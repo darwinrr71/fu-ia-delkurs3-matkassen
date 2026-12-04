@@ -31,3 +31,24 @@ Granska riskpoäng och ursprung, testfallens förväntade resultat, gränsvärde
 - Kvarstående frågor till verksamheten är de tio som listas i `docs/teststrategi.md`, bland annat exakt bryttid/tidszon, normalisering av e-post, namnformat, allergier, postnummerregler, mittpunktsavrundning, testning av fraktgräns, externa fel och svar vid upprepad avbokning.
 
 Riskvärden kontrollerades mot S × K; riskordningen och testfallsreferenser granskades. Endast `docs/teststrategi.md` och denna sessionslogg ändrades i kompletteringen. Ingen kod/test ändrades och inga tester eller baslinjer kördes.
+
+## Korrigering mot D3-F1 – granskningsunderlag
+
+Underlag: tidigare commit `fc1afed`, användarens återgivning av de aktuella filerna, kursprojektets sida 1–4, D3-F1 (Verksamhetens svar och Arbete 1), kraven och OpenAPI. Relevanta videobilder från 24 november kontrollerades vid cirka 120–125 minuter; ljudet är inte fullständigt verifierat.
+
+De tidigare Codex-försöken lämnade en dubblerad R15, ändrade R10:s betydelse från dubbel återbetalning till dubbel debitering och lämnade flera dokumentkrav ofullständiga. För att undvika ytterligare kreditförbrukning togs en korrigerad dokumentversion fram i ChatGPT. Ingen faktisk Codex-skillkörning tillskrivs denna dokumentkorrigering.
+
+- Dubbletten R15 togs bort i korrigeringsförslaget; R10 återställdes och dubbel debitering lades i R18. Samtliga tidigare id bevarades; R19 och R20 lades till från F1-exempel.
+- Verksamhetens åtta punkter och kopplingarna dokumenterades; frågor med svar skiljs från OSÄKER.
+- R14, användarens egen observation, bevarades med stöd av V1.
+- Statisk dokumentkontroll i korrigeringsmiljön: 20 unika risk-id, 62 unika testfalls-id, riskvärden S × K, fallande riskordning och giltiga riskreferenser. R19 väljs bort från nya riktade test; samtliga övriga risker har testförslag.
+- Testförslag per story: US-1 18, US-2 20, US-3 19, US-4 5. Totalt 46 prioriterade, 15 OSÄKER och 1 uppskjutet. Nivå lämnas öppen till F2.
+- Riskvärden, bortval och testurval är granskningsförslag som studenten ska godkänna. Inga automatiska tester har körts i denna dokumentkorrigering och inga resultat har hittats på.
+
+Kvar: användaren behöver installera och kontrollera dokumentversionen lokalt, godkänna riskbedömningar och bortval, köra/verifiera `testplan` separat för samtliga fyra user stories, dokumentera verkliga resultat och skapa en ny commit. Sida 4 fylls slutligt först därefter.
+
+## Testplan och prioriterat urval
+
+Fyra separata svar från testplan redovisades: US-1 5 risker/13 testförslag, US-2 7/17, US-3 6/13, US-4 5/9. Totalt 23 riskförslag och 52 testförslag, inte unika eller körda tester. Granskningen mot D3-F1, krav och kontrakt visade att verksamheten besvarar flera av agentens OSÄKER-frågor.
+
+Studenten bad om ett mindre urval enligt F1. Strategin förenklades till 15 risker och 24 prioriterade grupper (en statisk granskning). R8→R5, R12→R11, R13→R10, R16→R6, R20→R9; R14 bevaras. R17 och R19 är motiverade bortval. Samtliga åtta verksamhetspunkter och gränsvärden bevaras. Äldre fullständiga dokument säkerhetskopieras vid installation. Ingen ny agentkörning, testkörning eller kodändring behövdes. Slutlig lokal kontroll och commit återstår.
