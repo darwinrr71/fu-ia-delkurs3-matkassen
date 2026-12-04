@@ -1,0 +1,4 @@
+{
+  "_comment": "Session hooks are prepared in .codex/hooks but intentionally not configured: support by the active Codex installation could not be verified.",
+  "hooks": {}
+}

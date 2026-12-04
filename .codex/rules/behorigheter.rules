@@ -1,0 +1,14 @@
+# Instruktioner och tekniska begränsningar är separata; reglerna här är avsedda
+# att minska oavsiktliga Git-åtgärder och ersätter inte sandboxens filåtkomst.
+prefix_rule(pattern = ["git", "status"], decision = "allow")
+prefix_rule(pattern = ["git", "diff"], decision = "allow")
+prefix_rule(pattern = ["git", "commit"], decision = "forbidden", justification = "Skapa inte commits i kursarbetet.")
+prefix_rule(pattern = ["git", "push"], decision = "forbidden", justification = "Publicering kräver separat arbetsflöde.")
+prefix_rule(pattern = ["git", "reset", "--hard"], decision = "forbidden", justification = "Undvik destruktiv återställning.")
+prefix_rule(pattern = ["git", "add"], decision = "forbidden", justification = "Ingen staging behövs för uppgiften.")
+prefix_rule(pattern = ["npm", "test"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "lint"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "typecheck"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "fordelning"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "test:tackning"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "test:e2e"], decision = "allow")
