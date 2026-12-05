@@ -1,4 +1,67 @@
 {
-  "_comment": "Session hooks are prepared in .codex/hooks but intentionally not configured: support by the active Codex installation could not be verified.",
-  "hooks": {}
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --import=tsx .codex/hooks/session-start.ts",
+            "timeout": 10,
+            "statusMessage": "Läser senaste sessionsloggen vid start av Codex"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --import=tsx .codex/hooks/session-end.ts",
+            "timeout": 3,
+            "statusMessage": "Sparar sessionsstatus"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --import=tsx .codex/hooks/pre-tool-use.ts",
+            "timeout": 10,
+            "statusMessage": "Skyddar befintliga tester"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --import=tsx .codex/hooks/post-tool-use.ts",
+            "timeout": 310,
+            "statusMessage": "Kör berörda tester"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --import=tsx .codex/hooks/stop.ts",
+            "timeout": 310,
+            "statusMessage": "Kontrollerar återstående verifieringar"
+          }
+        ]
+      }
+    ]
+  }
 }

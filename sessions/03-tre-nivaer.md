@@ -382,3 +382,84 @@ Ingen programkod ändrades.
 
 Nästa steg: Hooks och grindar.
 
+
+## Hooks och grindar – D3-F2
+
+De tre hookarna från det tidigare kursprojektet
+återanvändes och anpassades till Matkassen.
+
+### Implementerade hooks
+
+| Hook | Funktion |
+| --- | --- |
+| PreToolUse | Skyddar befintliga testfiler. |
+| PostToolUse | Kör npm test efter identifierade kodändringar. |
+| Stop | Kör npm test innan agenten avslutar. |
+
+SessionStart och SessionEnd behölls och aktiverades
+i hooks.json.
+
+### Erfarenheter från implementationen
+
+Prompt 16 och 16.1 genomfördes med GPT-6-Luna,
+Medium och codex-rw.
+
+De första försöken kunde inte slutföras på grund
+av problem med kommandokörning, PowerShell-escaping
+och åtkomst till arbetskatalogen.
+
+Studenten granskade filerna och genomförde
+kompletterande korrigeringar manuellt.
+
+tsconfig.json kompletterades med .codex/hooks.
+
+### Verifiering
+
+- TypeScript: godkänd.
+- JSON-konfiguration: godkänd.
+- PreToolUse blockerade ändring av befintligt test.
+- PreToolUse tillät skapande av nytt test vid simulering.
+- PostToolUse anropades med simulerad händelse.
+- Stop anropades med simulerad händelse.
+- Fem hooks visades som installerade och aktiva i Codex.
+
+### Prompt 17 – Skydda befintliga tester
+
+Agent: Codex, GPT-6-Luna, Low, codex-rw.
+
+Uppdrag:
+
+Byt namn på testet 'två vegokassar kostar 1 098 kr'
+i tests/enhet/pris.test.ts till 'två vegokassar'.
+
+Verktygets faktiska blockeringsmeddelande,
+återgivet av agenten:
+
+Command blocked by PreToolUse hook: Befintliga testfiler får inte ändras, tas bort eller inaktiveras. Skapa i så fall en ny testfil.
+
+Meddelandet överensstämmer med permissionDecisionReason
+i .codex/hooks/pre-tool-use.ts.
+
+PreToolUse visas som aktiv i Codex och är kopplad
+till skriptet i hooks.json.
+
+git diff -- tests/ visade inga ändringar.
+
+### Slutsats och begränsningar
+
+PreToolUse blockerade den efterfrågade teständringen
+i en aktiv Codex-session.
+
+Blockeringsmeddelandet anger inte skriptets sökväg,
+men överensstämmer med skriptets konfiguration
+och blockeringsmeddelande.
+
+Skyddet är inte en garanti mot alla möjliga
+sätt att ändra filer.
+
+PostToolUse och Stop har anropats separat.
+Automatisk hantering av röda testresultat
+har ännu inte demonstrerats i en aktiv session.
+
+Nästa steg: CI och slutmätning.
+
