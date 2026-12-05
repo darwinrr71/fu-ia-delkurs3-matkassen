@@ -160,3 +160,34 @@ för arbete 2.
 
 Nästa steg: integrationstester ur API-kontraktet.
 
+
+## Integrationstester – POST /kunder – Rött
+
+Agent: Codex, GPT-6-Luna, Low, codex-ro.
+Prompt 09: analys av API-kontraktet.
+Prompt 10: förslag till sex integrationstester.
+
+Studenten skapade manuellt:
+tests/integration/kunder-kontrakt.test.ts
+
+Kommando: npm run test:integration
+
+Resultat:
+- Totalt: 10 tester.
+- Godkända: 8.
+- Underkända: 2.
+- Nya tester: 6, varav 4 gröna och 2 röda.
+- Körtid: 464 ms.
+- Samtliga fyra ursprungliga integrationstester är gröna.
+
+| Risk | Testfall | Förväntad HTTP-status | Faktisk HTTP-status |
+| --- | --- | ---: | ---: |
+| R4 | T3-09 | 409 | 400 |
+| R3 | T3-14 | 201 | 400 |
+
+Dubblettregistrering av e-post ger fel HTTP-status.
+Postnummer 114 55 avvisas trots verksamhetens krav V2.
+
+Inga programfel har rättats i detta steg.
+Nästa steg: rätta de två påvisade felen.
+
