@@ -463,3 +463,115 @@ har ännu inte demonstrerats i en aktiv session.
 
 Nästa steg: CI och slutmätning.
 
+
+## Slutmätning – D3-F2
+
+Utgångspunkt före arbetet: 615a7eb.
+Slutmätning vid commit 230cd47.
+
+### Antal faktiskt körda tester
+
+| Nivå | Före | Efter | Andel före | Andel efter |
+| --- | ---: | ---: | ---: | ---: |
+| Enhet | 11 | 19 | 37,9 % | 36,5 % |
+| Integration | 4 | 30 | 13,8 % | 57,7 % |
+| E2e | 14 | 3 | 48,3 % | 5,8 % |
+| Totalt | 29 | 52 | 100 % | 100 % |
+
+### Körtider
+
+| Nivå | Före | Efter |
+| --- | ---: | ---: |
+| Enhet | 474 ms | 506 ms |
+| Integration | 430 ms | 799 ms |
+| E2e | 6,6 s | 4,7 s |
+| Totalt | 7,504 s | 6,005 s |
+
+Totaltiden är summan av rapporterade körtider.
+
+- Antalet körda tester ökade med 79,3 procent.
+- Antalet e2e-tester minskade med 78,6 procent.
+- Den sammanlagda rapporterade körtiden minskade
+  med cirka 20 procent.
+- Samtliga 52 tester godkändes.
+- Lint och typecheck godkändes.
+
+### Avvikelse i fordelning
+
+npm run fordelning rapporterade:
+
+| Nivå | Rapporterat antal | Faktiskt kört antal |
+| --- | ---: | ---: |
+| Enhet | 13 | 19 |
+| Integration | 18 | 30 |
+| E2e | 3 | 3 |
+| Totalt | 34 | 52 |
+
+En möjlig förklaring är att verktyget räknar
+testdeklarationer i stället för samtliga testfall
+som genereras med test.each.
+
+Originalverktyget behölls oförändrat.
+
+Vitest och Playwright används som underlag för
+antalet faktiskt körda tester.
+
+## CI – Verifierad röd körning
+
+GitHub Actions.
+Workflow: Tester.
+Körning: 2.
+Gren: ci-rott.
+Commit: 25e9964.
+Händelse: push.
+
+En tidigare commit med dokumenterade röda tester
+återanvändes på en separat gren.
+
+Ingen ny avsiktlig bugg infördes i main.
+
+### Resultat
+
+- Status: Failure.
+- Total körtid: 15 sekunder.
+- Lint, typkoll och enhetstester: 12 sekunder.
+- Exit code: 1.
+- Testfiler: 4 godkända och 1 underkänd.
+- Enhetstester: 16 godkända och 3 underkända.
+
+### Underkända tester
+
+Fil: tests/enhet/pris-krav.test.ts
+
+| Test | Rad | Förväntat öre | Faktiskt öre |
+| --- | ---: | ---: | ---: |
+| Frakt vid 80000 öre | 24 | 0 | 5900 |
+| Rabatten räknas före frakten: moms | 29 | 7489 | 8388 |
+| Två snabbkassar: att betala | 40 | 80000 | 85900 |
+| Två snabbkassar: frakt | 40 | 0 | 5900 |
+| Två snabbkassar: moms | 40 | 8571 | 10308 |
+
+CI upptäckte samma två programfel som de tidigare
+lokala testkörningarna.
+
+Integration och e2e kördes inte.
+Dessa jobb är konfigurerade för pull request,
+inte för vanlig push.
+
+En varning om Node.js 20 i GitHub Actions visades.
+Varningen var inte orsaken till den röda körningen.
+
+.github/workflows/test.yml behölls oförändrad.
+
+### Slutsats
+
+En röd CI-körning har verifierats enligt D3-F2.
+
+Testresultaten och felmeddelandena har dokumenterats
+med skärmbilder från GitHub Actions.
+
+Den lokala huvudgrenen har inte ändrats
+för att framkalla den röda körningen.
+
+Nästa steg: Mall, sida 5.
+
