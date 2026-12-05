@@ -43,5 +43,6 @@ test('rabattkoden VALKOMMEN20 ger 20 procent', async ({ page }) => {
 
 test('momsen visas på kvittot', async ({ page }) => {
   await bestall(page, { kasse: 'vego', antal: 1 });
-  await expect(kvittorad(page, 'moms')).toHaveText('72,96 kr');
+  // Förväntad moms enligt US-2: 608 × 12 / 112.
+  await expect(kvittorad(page, 'moms')).toHaveText('65,14 kr');
 });

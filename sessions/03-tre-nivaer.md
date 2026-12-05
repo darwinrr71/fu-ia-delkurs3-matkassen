@@ -89,3 +89,74 @@ Två fel har påvisats:
 Inga programfiler har ännu rättats.
 Nästa steg: rätta de två påvisade felen i src/pris.ts.
 
+
+## Rättning – Prisregler
+
+Agent: Codex, GPT-6-Luna, Low, codex-rw.
+Utgångspunkt: commit 25e9964.
+
+Agenten ändrade endast src/pris.ts:
+
+- frakt: ändrade > till >= vid gränsen 80000 öre.
+- momsDel: ändrade nämnaren från 100 till
+  100 + MOMS_PROCENT.
+- Befintlig avrundning behölls.
+
+Efter agentens rättning:
+- 18 av 19 enhetstester godkändes.
+- Samtliga åtta nya kravbaserade tester blev gröna.
+- Ett befintligt kodstyrt enhetstest blev rött.
+
+## Kodstyrda tester – Manuell rättning
+
+Studenten rättade två befintliga tester.
+
+### tests/enhet/pris.test.ts
+
+- Tidigare förväntat värde: 6588 öre.
+- Korrekt värde enligt US-2: 5882 öre.
+- Facit ersattes med ett fast värde.
+- Den oanvända importen MOMS_PROCENT togs bort.
+
+### tests/e2e/pris.spec.ts
+
+- Tidigare förväntat värde: 72,96 kr.
+- Faktiskt och korrekt värde: 65,14 kr.
+- Beräkning: 608 x 12 / 112.
+- Facit rättades enligt US-2 och V4.
+
+Agenten ändrade inte testfilerna.
+Studenten granskade och genomförde ändringarna.
+
+## Grönt – Verifiering efter rättning
+
+| Nivå | Godkända | Totalt | Körtid |
+| --- | ---: | ---: | ---: |
+| Enhet | 19 | 19 | 301 ms |
+| Integration | 4 | 4 | 378 ms |
+| E2e | 14 | 14 | 7,0 s |
+| Totalt | 37 | 37 | 7,679 s |
+
+Totaltiden är summan av rapporterade körtider.
+
+Lint hittade en oanvänd import.
+Studenten tog bort importen och verifierade på nytt:
+
+- Lint: inga fel.
+- Typecheck: inga fel.
+- Enhet: 19 av 19 godkända, 538 ms.
+
+## Resultat och beslut
+
+- Åtta nya kravbaserade enhetstester.
+- Tre röda tester före rättning.
+- Två påvisade och rättade programfel.
+- Två manuellt rättade kodstyrda tester.
+- Samtliga 37 tester godkända före importstädningen.
+- Inga ändringar utanför beslutat område.
+
+Mätningen är ett delresultat, inte slutmätningen
+för arbete 2.
+
+Nästa steg: integrationstester ur API-kontraktet.
+
