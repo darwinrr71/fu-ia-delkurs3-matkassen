@@ -223,3 +223,43 @@ Körtider efter rättningen rapporterades inte.
 
 Nästa steg: integrationstester för POST /bestallningar.
 
+
+## Integrationstester – POST /bestallningar – Rött
+
+Agent: Codex, GPT-6-Luna, Low, codex-ro.
+Prompt 12.
+
+Studenten granskade testförslaget och tog bort fyra
+felaktiga kombinationer av datum och leveransveckor.
+Övrig testkod behölls oförändrad.
+
+Ny testfil:
+tests/integration/bestallningar-kontrakt.test.ts
+
+Kommando: npm run test:integration
+
+| Testfil | Godkända | Underkända |
+| --- | ---: | ---: |
+| api.test.ts | 4 | 0 |
+| kunder-kontrakt.test.ts | 6 | 0 |
+| bestallningar-kontrakt.test.ts | 17 | 2 |
+| Totalt | 27 | 2 |
+
+Körtid: 772 ms.
+
+Påvisad avvikelse: R1, T1-06.
+
+| Svensk tid | Leveransvecka | Förväntad status | Faktisk status |
+| --- | --- | ---: | ---: |
+| 2026-01-11 23:58:59 | 2026-W03 | 201 | 201 |
+| 2026-01-12 00:00:01 | 2026-W03 | 409 | 201 |
+| 2026-07-05 23:58:59 | 2026-W28 | 201 | 201 |
+| 2026-07-06 00:00:01 | 2026-W28 | 409 | 201 |
+
+Beställningar godtas efter bryttiden både under
+vintertid och sommartid.
+
+Verksamhetskrav V1: bryttiden gäller svensk tid.
+
+Inga programfel har rättats i detta steg.
+
