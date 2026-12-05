@@ -37,7 +37,38 @@ export function isoVecka(datum: Date): string {
  * Efter bryttiden skapas plocklistan och köket börjar packa.
  */
 export function bryttid(vecka: string): Date {
-  return mandagIVecka(vecka);
+  const mandag = mandagIVecka(vecka);
+  const lokalTid = new Date(
+    Date.UTC(mandag.getUTCFullYear(), mandag.getUTCMonth(), mandag.getUTCDate()),
+  );
+  const format = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Stockholm',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
+  const delar = Object.fromEntries(format.formatToParts(lokalTid).map(({ type, value }) => [type, value]));
+  const svenskMidnattSomUtc = Date.UTC(
+    Number(delar.year),
+    Number(delar.month) - 1,
+    Number(delar.day),
+    0,
+    0,
+    0,
+  );
+  const lokalTidSomUtc = Date.UTC(
+    mandag.getUTCFullYear(),
+    mandag.getUTCMonth(),
+    mandag.getUTCDate(),
+    Number(delar.hour),
+    Number(delar.minute),
+    Number(delar.second),
+  );
+  return new Date(svenskMidnattSomUtc - (lokalTidSomUtc - lokalTid.getTime()));
 }
 
 export function arForeBryttid(nu: Date, vecka: string): boolean {

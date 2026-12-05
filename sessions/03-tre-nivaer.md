@@ -263,3 +263,70 @@ Verksamhetskrav V1: bryttiden gäller svensk tid.
 
 Inga programfel har rättats i detta steg.
 
+
+## Integrationstester – Bryttid – Rättning och grönt
+
+Rött dokumenterat i commit e9ab737.
+Risk R1, testfall T1-06, verksamhetskrav V1.
+
+### Prompt 13 – Första rättningsförsöket
+
+Agent: Codex, GPT-6-Luna, Medium, codex-rw.
+
+Orsak: bryttid() returnerade måndagens midnatt i UTC
+i stället för svensk tid.
+
+Agenten använde en fast vinteroffset trots instruktionen
+att använda tidszonsregler för Europe/Stockholm.
+
+Resultat:
+
+| Nivå | Godkända | Totalt | Körtid |
+| --- | ---: | ---: | ---: |
+| Enhet | 19 | 19 | 293 ms |
+| Integration | 28 | 29 | 718 ms |
+
+Vintertestet blev grönt.
+Sommartestet för 2026-W28 var fortfarande rött.
+
+Uppdraget var inte slutfört.
+
+### Prompt 14 – Slutförd rättning
+
+Agent: Codex, GPT-6-Luna, Medium, codex-rw.
+
+Agenten ändrade bryttid() i src/leverans.ts.
+
+- Intl.DateTimeFormat med Europe/Stockholm används.
+- Fasta UTC-offsetar används inte.
+- Hårdkodade sommartidsdatum används inte.
+- Inga nya beroenden installerades.
+- Inga testfiler ändrades.
+
+Resultat:
+
+| Nivå | Godkända | Totalt | Körtid |
+| --- | ---: | ---: | ---: |
+| Enhet | 19 | 19 | 359 ms |
+| Integration | 29 | 29 | 690 ms |
+
+Studenten granskade ändringarna med git diff.
+Endast src/leverans.ts ändrades.
+
+### Slutsats
+
+Testerna upptäckte att agentens första rättning
+inte uppfyllde hela verksamhetskravet.
+
+Efter en förtydligad instruktion blev samtliga
+integrations- och enhetstester gröna.
+
+POST /kunder och POST /bestallningar har nu
+integrationstester för kontraktets dokumenterade svar.
+
+Totalt 25 nya integrationstester:
+- Kunder: 6.
+- Beställningar: 19.
+
+Nästa steg: E2e med måtta.
+
