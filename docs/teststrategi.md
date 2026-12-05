@@ -43,34 +43,34 @@ R8 ingår i R5; R12 i R11; R13 i R10; R16 i R6; R20 i R9. Ursprungliga id och mo
 
 ## Prioriterade testfall
 
-Nivå fylls i efter D3-F2. Förutsätt giltiga övriga uppgifter och kontrollerad klocka/externa beroenden. Förväntade resultat kommer från krav, kontrakt och F1, inte koden.
+Nivå och motivering anges enligt D3-F2. Förutsätt giltiga övriga uppgifter och kontrollerad klocka/externa beroenden. Förväntade resultat kommer från krav, kontrakt och F1, inte koden.
 
 | Testfalls-id | Riskreferens | Riskvärde | Kravreferens | Nivå | Indata | Förväntat resultat | Gränsvärde |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1-06 | R1 | 9 | US-1.1,3; V1,V8 | — | Giltig order till W03: 11/1 2026 23.58.59 respektive 12/1 00.00.01; till W28: 5/7 23.58.59 respektive 6/7 00.00.01 (svensk tid). | Före: HTTP 201, BETALD, meddelande om 13/1 respektive 7/7. Efter: 409 BRYTTID_PASSERAD, ingen order. | Före/efter, vinter/sommar |
-| T2-18 | R2,R15 | 9 | US-2.1,5–7; V4,V5 | — | Två snabbkassar utan rabatt; betald order. | Kvittot: delsumma 80000, rabatt 0, frakt 0, att betala 80000, moms 8571 öre. | Exakt 800 kr |
-| T2-01 | R2 | 9 | US-2.1 | — | Snabb × 1; vego × 2; familj × 3. | Delsumma 40000; 109800; 209700 öre respektive. | — |
-| T2-05 | R2 | 9 | US-2.5 | — | Regelindata efter rabatt 79999 / 80000 / 80001 öre. | Frakt 5900 / 0 / 0 öre respektive. | Under/exakt/över |
-| T2-20 | R2 | 9 | US-2.2,5 | — | Isolerad regel: delsumma 80000 öre, given rabattsats 20 %. | Rabatt 16000, efter rabatt 64000, frakt 5900, att betala 69900 öre. | Under efter rabatt |
-| T2-09 | R2 | 9 | US-2.3; F1 del 3; OpenAPI | — | VALKOMMEN20, kund med respektive utan tidigare betald order; övriga villkor giltiga. | Med tidigare order: 400 RABATTKOD_BARA_FORSTA. Utan: rabatt ges, order godtas (201); exakt rabattsats OSÄKER. | — |
-| T2-10 | R2 | 9 | US-2.4; OpenAPI | — | HOST10 31/12 2026 och 1/1 2027; SOMMAR15 31/8 och 1/9 2026; övriga villkor giltiga. | Sista giltiga dag: koden godtas (201). Dagen efter: 400 RABATTKOD_UTGANGEN. | Sista dag/dagen efter |
-| T2-19 | R2 | 9 | F1 del 3; OpenAPI | — | Okänd rabattkod; giltig order i övrigt. | HTTP 400 OKAND_RABATTKOD; ingen order. | — |
-| T3-08 | R3 | 9 | US-3.1,3; OpenAPI | — | 09999 / 10000 / 19999 / 20000; övriga uppgifter giltiga. | 400 UTANFOR_LEVERANSOMRADE / godtas / godtas / 400 UTANFOR_LEVERANSOMRADE enligt områdesregeln. | Båda områdesgränserna |
-| T3-14 | R3 | 9 | US-3.1–3; V2; OpenAPI | — | Giltig registrering med postnummer 114 55. | HTTP 201; sparat postnummer 11455. | Mellanslag |
-| T3-01 | R3,R5 | 9 | US-3.1; OpenAPI | — | Anna Svensson, anna@example.com, 11455; ny kund. | HTTP 201; kund skapad med id. | — |
-| T4-01 | R1,R10 | 9 | US-4.1; OpenAPI | — | Betald order, avbokning före bryttid. | HTTP 200; AVBOKAD; hela beloppet återbetalas och meddelande skickas. | Före |
-| T4-02 | R1 | 9 | US-4.2; OpenAPI | — | Betald order, avbokning efter bryttid. | HTTP 409 BRYTTID_PASSERAD; order förblir BETALD. | Efter |
-| T2-14 | R2 | 9 | US-2.7 | — | Isolerad regelindata: belopp 10,4 respektive 10,6 öre (inte verkliga beställningar). | 10 respektive 11 öre; exakt halvt öre lämnas OSÄKER. | Nära avrundningsgräns |
-| T1-09 | R9 | 6 | US-1.4; V7; OpenAPI | — | Giltig order; ersatt betaltjänst svarar inte. | HTTP 502 BETALTJANST_SVARAR_INTE; ingen order skapas. | — |
-| T1-11 | R14 | 6 | GET /plocklista; V1; US-4.1 | — | Tre betalda order med olika id i samma vecka; inga andra betalda där. Hämta listan, avboka sedan en före bryttid och hämta igen. | HTTP 200 båda gångerna; först exakt tre id, sedan exakt de två kvarvarande betalda id. | — |
-| T1-15 | R18 | 6 | V7 | — | Två betalningsförsök för samma order, kontrollerat ersatt beroende. | Högst en genomförd debitering; API-svar inte fastställt. | Upprepning |
-| T3-12 | R7 | 6 | US-3.6; V3 | — | Anna Svensson, 11455; skriv ut etikett. | A. SVENSSON, 11455. | — |
-| T3-18 | R6 | 6 | US-3.5; V6 | — | Granska fält och mottagare i packnings-, logg-, testdata- och aviseringsflöden utan allergiuppgifter. | Endast packningsändamål; inga allergiuppgifter i loggar/testdata eller till fel mottagare. Statisk granskning, inte dynamiskt testbevis. | — |
-| T4-03 | R10 | 6 | US-4.3 | — | Avboka redan avbokad order igen. | Ingen ny återbetalning. API-svar vid upprepning OSÄKER. | Upprepning |
-| T1-01 | R11 | 4 | US-1.1–2; OpenAPI | — | Antal 0 / 1 / 2 / 3 / 4; giltig kund, kasse, vecka, tid och betalning. | 0 och 4: 400 OGILTIGT_ANTAL, ingen order. 1–3: 201 BETALD, leveransmeddelande. | 0/1 och 3/4 |
-| T3-02 | R5 | 4 | US-3.2; OpenAPI | — | Separat: tomt namn respektive e-post anna.example.com; övriga fält giltiga. | HTTP 400 NAMN_SAKNAS respektive OGILTIG_EPOST; ingen kund skapas. | Tomt/ogiltigt |
-| T3-09 | R4 | 4 | US-3.4; OpenAPI | — | Registrera samma exempeladress två gånger. | Andra registreringen HTTP 409 EPOST_FINNS. | Dubblett |
-| T1-10 | R11 | 4 | US-1.5; OpenAPI | — | Okänt kund-id; giltig order i övrigt. | HTTP 404 KUND_SAKNAS; ingen order skapas. | — |
+| T1-06 | R1 | 9 | US-1.1,3; V1,V8 | Enhet + Integration: tidsregel isolerat; API-svar och avisering i orderflödet. | Giltig order till W03: 11/1 2026 23.58.59 respektive 12/1 00.00.01; till W28: 5/7 23.58.59 respektive 6/7 00.00.01 (svensk tid). | Före: HTTP 201, BETALD, meddelande om 13/1 respektive 7/7. Efter: 409 BRYTTID_PASSERAD, ingen order. | Före/efter, vinter/sommar |
+| T2-18 | R2,R15 | 9 | US-2.1,5–7; V4,V5 | Enhet + Integration: pris och moms isolerat; komplett kvitto via API. | Två snabbkassar utan rabatt; betald order. | Kvittot: delsumma 80000, rabatt 0, frakt 0, att betala 80000, moms 8571 öre. | Exakt 800 kr |
+| T2-01 | R2 | 9 | US-2.1 | Enhet: delsumma och antal. | Snabb × 1; vego × 2; familj × 3. | Delsumma 40000; 109800; 209700 öre respektive. | — |
+| T2-05 | R2 | 9 | US-2.5 | Enhet: fraktregelns gränsvärden. | Regelindata efter rabatt 79999 / 80000 / 80001 öre. | Frakt 5900 / 0 / 0 öre respektive. | Under/exakt/över |
+| T2-20 | R2 | 9 | US-2.2,5 | Enhet: rabatt före frakt. | Isolerad regel: delsumma 80000 öre, given rabattsats 20 %. | Rabatt 16000, efter rabatt 64000, frakt 5900, att betala 69900 öre. | Under efter rabatt |
+| T2-09 | R2 | 9 | US-2.3; F1 del 3; OpenAPI | Integration: tidigare betalda order och API-svar. | VALKOMMEN20, kund med respektive utan tidigare betald order; övriga villkor giltiga. | Med tidigare order: 400 RABATTKOD_BARA_FORSTA. Utan: rabatt ges, order godtas (201); exakt rabattsats OSÄKER. | — |
+| T2-10 | R2 | 9 | US-2.4; OpenAPI | Enhet + Integration: datumregel och API-svar. | HOST10 31/12 2026 och 1/1 2027; SOMMAR15 31/8 och 1/9 2026; övriga villkor giltiga. | Sista giltiga dag: koden godtas (201). Dagen efter: 400 RABATTKOD_UTGANGEN. | Sista dag/dagen efter |
+| T2-19 | R2 | 9 | F1 del 3; OpenAPI | Integration: felkod och ingen skapad order. | Okänd rabattkod; giltig order i övrigt. | HTTP 400 OKAND_RABATTKOD; ingen order. | — |
+| T3-08 | R3 | 9 | US-3.1,3; OpenAPI | Enhet + Integration: områdesregel och API-felkoder. | 09999 / 10000 / 19999 / 20000; övriga uppgifter giltiga. | 400 UTANFOR_LEVERANSOMRADE / godtas / godtas / 400 UTANFOR_LEVERANSOMRADE enligt områdesregeln. | Båda områdesgränserna |
+| T3-14 | R3 | 9 | US-3.1–3; V2; OpenAPI | Integration: registrering och sparat postnummer. | Giltig registrering med postnummer 114 55. | HTTP 201; sparat postnummer 11455. | Mellanslag |
+| T3-01 | R3,R5 | 9 | US-3.1; OpenAPI | Integration: kundskapande och kund-id. | Anna Svensson, anna@example.com, 11455; ny kund. | HTTP 201; kund skapad med id. | — |
+| T4-01 | R1,R10 | 9 | US-4.1; OpenAPI | Integration: status, återbetalning och avisering. | Betald order, avbokning före bryttid. | HTTP 200; AVBOKAD; hela beloppet återbetalas och meddelande skickas. | Före |
+| T4-02 | R1 | 9 | US-4.2; OpenAPI | Integration: bryttid och API-felkod. | Betald order, avbokning efter bryttid. | HTTP 409 BRYTTID_PASSERAD; order förblir BETALD. | Efter |
+| T2-14 | R2 | 9 | US-2.7 | Enhet: avrundningsregel; exakt halvt öre OSÄKER. | Isolerad regelindata: belopp 10,4 respektive 10,6 öre (inte verkliga beställningar). | 10 respektive 11 öre; exakt halvt öre lämnas OSÄKER. | Nära avrundningsgräns |
+| T1-09 | R9 | 6 | US-1.4; V7; OpenAPI | Integration: betaltjänstens fel och utebliven order. | Giltig order; ersatt betaltjänst svarar inte. | HTTP 502 BETALTJANST_SVARAR_INTE; ingen order skapas. | — |
+| T1-11 | R14 | 6 | GET /plocklista; V1; US-4.1 | Integration: plocklista via API. | Tre betalda order med olika id i samma vecka; inga andra betalda där. Hämta listan, avboka sedan en före bryttid och hämta igen. | HTTP 200 båda gångerna; först exakt tre id, sedan exakt de två kvarvarande betalda id. | — |
+| T1-15 | R18 | 6 | V7 | Integration: betalningsanrop; samma order måste kunna identifieras. | Två betalningsförsök för samma order, kontrollerat ersatt beroende. | Högst en genomförd debitering; API-svar inte fastställt. | Upprepning |
+| T3-12 | R7 | 6 | US-3.6; V3 | Enhet: etikettformat. | Anna Svensson, 11455; skriv ut etikett. | A. SVENSSON, 11455. | — |
+| T3-18 | R6 | 6 | US-3.5; V6 | Statisk granskning: skydd av allergiuppgifter. | Granska fält och mottagare i packnings-, logg-, testdata- och aviseringsflöden utan allergiuppgifter. | Endast packningsändamål; inga allergiuppgifter i loggar/testdata eller till fel mottagare. Statisk granskning, inte dynamiskt testbevis. | — |
+| T4-03 | R10 | 6 | US-4.3 | Integration: ingen dubbel återbetalning. | Avboka redan avbokad order igen. | Ingen ny återbetalning. API-svar vid upprepning OSÄKER. | Upprepning |
+| T1-01 | R11 | 4 | US-1.1–2; OpenAPI | Integration: antal, HTTP-status och orderutfall. | Antal 0 / 1 / 2 / 3 / 4; giltig kund, kasse, vecka, tid och betalning. | 0 och 4: 400 OGILTIGT_ANTAL, ingen order. 1–3: 201 BETALD, leveransmeddelande. | 0/1 och 3/4 |
+| T3-02 | R5 | 4 | US-3.2; OpenAPI | Integration: valideringsfel och utebliven kund. | Separat: tomt namn respektive e-post anna.example.com; övriga fält giltiga. | HTTP 400 NAMN_SAKNAS respektive OGILTIG_EPOST; ingen kund skapas. | Tomt/ogiltigt |
+| T3-09 | R4 | 4 | US-3.4; OpenAPI | Integration: dubblerad e-post och HTTP 409. | Registrera samma exempeladress två gånger. | Andra registreringen HTTP 409 EPOST_FINNS. | Dubblett |
+| T1-10 | R11 | 4 | US-1.5; OpenAPI | Integration: okänd kund och HTTP 404. | Okänt kund-id; giltig order i övrigt. | HTTP 404 KUND_SAKNAS; ingen order skapas. | — |
 
 ## Det vi inte testar, och varför
 
