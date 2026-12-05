@@ -191,3 +191,35 @@ Postnummer 114 55 avvisas trots verksamhetens krav V2.
 Inga programfel har rättats i detta steg.
 Nästa steg: rätta de två påvisade felen.
 
+
+## Integrationstester – POST /kunder – Rättning och grönt
+
+Agent: Codex, GPT-6-Luna, Low, codex-rw.
+Prompt 11.
+Rött dokumenterat i commit d766378.
+
+Endast src/kunder.ts ändrades.
+
+- EPOST_FINNS ändrades från HTTP 400 till 409.
+- Postnummer i formatet 114 55 normaliseras till 11455
+  före befintliga valideringskontroller.
+- Övriga valideringsregler behölls.
+- Agenten ändrade inga testfiler.
+
+Verifierade resultat enligt agentens testkörningar:
+
+| Nivå | Godkända | Totalt |
+| --- | ---: | ---: |
+| Enhet | 19 | 19 |
+| Integration | 10 | 10 |
+
+Samtliga sex nya integrationstester är gröna.
+
+R4, T3-09: rättad enligt API-kontraktet.
+R3, T3-14: rättad enligt verksamhetskrav V2.
+
+Studenten granskade ändringarna med git diff.
+Körtider efter rättningen rapporterades inte.
+
+Nästa steg: integrationstester för POST /bestallningar.
+

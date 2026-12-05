@@ -31,13 +31,16 @@ export class Kundregister {
   registrera(ny: NyKund): Kund {
     const namn = (ny.namn ?? '').trim();
     const epost = (ny.epost ?? '').trim().toLowerCase();
-    const postnummer = ny.postnummer ?? '';
+    const inmatatPostnummer = ny.postnummer ?? '';
+    const postnummer = /^\d{3} \d{2}$/.test(inmatatPostnummer)
+      ? inmatatPostnummer.replace(' ', '')
+      : inmatatPostnummer;
 
     if (namn === '') throw new Fel('NAMN_SAKNAS', 400);
     if (!EPOSTFORMAT.test(epost)) throw new Fel('OGILTIG_EPOST', 400);
     if (!POSTNUMMERFORMAT.test(postnummer)) throw new Fel('OGILTIGT_POSTNUMMER', 400);
     if (!arILeveransomrade(postnummer)) throw new Fel('UTANFOR_LEVERANSOMRADE', 400);
-    if (this.hittaViaEpost(epost)) throw new Fel('EPOST_FINNS', 400);
+    if (this.hittaViaEpost(epost)) throw new Fel('EPOST_FINNS', 409);
 
     const kund: Kund = {
       id: `k-${this.nastaNummer++}`,
