@@ -262,4 +262,19 @@ describe('POST /bestallningar enligt API-kontraktet', () => {
     expect(svar.attBetalaOre).toBe(80000);
     expect(svar.momsOre).toBe(8571);
   });
+
+  test('rabattkoden VALKOMMEN20 ger 20 procent på första beställningen', async () => {
+    const server = await startaEgenTestserver(standardtid, lyckadBetaltjanst());
+    const kundId = await skapaKund(server);
+
+    const { status, svar } = await laggBestallning(server, kundId, {
+      kasse: 'vego',
+      antal: 1,
+      rabattkod: 'VALKOMMEN20',
+    });
+
+    expect(status).toBe(201);
+    expect(svar.rabattOre).toBe(10980);
+    expect(svar.attBetalaOre).toBe(49820);
+  });
 });

@@ -330,3 +330,55 @@ Totalt 25 nya integrationstester:
 
 Nästa steg: E2e med måtta.
 
+
+## E2e med måtta – D3-F2
+
+Prompt 15.
+Agent: Codex, GPT-6-Luna, Low, codex-ro.
+
+Agenten analyserade de 14 befintliga e2e-testerna.
+Studenten granskade förslaget och kontrollerade
+den faktiska täckningen på lägre nivåer.
+
+### Behållna e2e-flöden
+
+| Flöde | Motivering |
+| --- | --- |
+| Beställa och få kvitto | Formulär, API, betalning och kvitto fungerar tillsammans. |
+| Avboka | Två beroende steg i samma användarflöde. |
+| Ett fel visas för kunden | Kontrollerar att API-fel blir läsbara meddelanden. |
+
+### Borttagna eller flyttade tester
+
+- Åtta pristester i tests/e2e/pris.spec.ts togs bort.
+- Tre felmeddelandetester i bestall.spec.ts togs bort.
+- Prisreglerna kontrolleras på lägre testnivåer.
+- Felkoder för postnummer, antal och okänd rabattkod
+  kontrolleras genom integrationstester.
+- Visning av varje enskilt prisvärde testas inte längre
+  separat i webbläsaren.
+
+Testet för VALKOMMEN20 flyttades till
+tests/integration/bestallningar-kontrakt.test.ts.
+
+Förväntad rabatt: 10980 öre.
+Förväntat belopp att betala: 49820 öre.
+
+### Verifierade resultat
+
+| Nivå | Godkända | Totalt | Körtid |
+| --- | ---: | ---: | ---: |
+| Enhet | 19 | 19 | 359 ms |
+| Integration | 30 | 30 | 795 ms |
+| E2e | 3 | 3 | 4,8 s |
+
+Resultaten kommer från respektive senaste körning.
+
+E2e minskade från 14 till 3 tester.
+Minskning: 78,6 procent.
+
+Samtliga teständringar genomfördes av studenten.
+Ingen programkod ändrades.
+
+Nästa steg: Hooks och grindar.
+
