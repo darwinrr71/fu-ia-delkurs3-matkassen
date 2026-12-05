@@ -35,7 +35,7 @@ async function main(): Promise<void> {
     '\\',
     '/',
   );
-  if (!/(?:^|["'\s])src\//m.test(payload)) return;
+  if (!/(?:^|["'\s])(?:src|tests\/enhet|tests\/integration)\//m.test(payload)) return;
   const testCommand = 'npm test';
   const result = spawnSync('npm test', { encoding: 'utf8', shell: true, timeout: 300000 });
   if (result.status !== 0) {
@@ -45,6 +45,15 @@ async function main(): Promise<void> {
         hookSpecificOutput: {
           hookEventName: 'PostToolUse',
           additionalContext: `Automatiskt körda tester misslyckades (${testCommand}, kod ${result.status}).\n${output.slice(-6000)}`,
+        },
+      }),
+    );
+  } else {
+    process.stdout.write(
+      JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: 'PostToolUse',
+          additionalContext: 'PostToolUse: npm test godkänt.',
         },
       }),
     );

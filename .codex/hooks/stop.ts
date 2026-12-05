@@ -12,7 +12,7 @@ async function main(): Promise<void> {
   try { event = JSON.parse(input) as StopEvent; } catch { return; }
   if (event.hook_event_name !== "Stop") return;
   if (event.stop_hook_active) { process.stdout.write("{}"); return; }
-  const result = spawnSync("npm", ["test"], { encoding: "utf8", shell: true, timeout: 300000 });
+  const result = spawnSync("npm test", { encoding: "utf8", shell: true, timeout: 300000 });
   if (result.status !== 0) {
     process.stdout.write(JSON.stringify({ decision: "block", reason: `npm test misslyckades (kod ${result.status}). Granska testfelet och fortsätt arbetet. Om ett befintligt test behöver ändras ska agenten förklara varför och studenten göra ändringen.\n${`${result.stdout ?? ""}${result.stderr ?? ""}`.slice(-8000)}` }));
     return;
