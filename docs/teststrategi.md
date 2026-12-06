@@ -90,13 +90,21 @@ Agenten tog fram R1–R8 och ytterligare kravbaserade förslag R9–R13. Verksam
 
 ## Frågor till verksamheten
 
+### Antagande för etikett med enordsnamn
+
+**Fråga:** Hur ska etiketten visas för en kund som endast har ett namn?
+
+**Antagande (inte ett ursprungligt verksamhetskrav):** Om kunden exempelvis heter Alex ska etiketten visa `ALEX, 11455`, när postnumret är `11455`. Detta antagande används som förväntat resultat för enordsnamn i det datadrivna kantfallstestet. US-3.6 anger etikettens delar för ett namn med för- och efternamn, men fastställer inte detta format för enordsnamn.
+
+Formatet för etiketter med efternamn som består av flera delar är fortsatt en öppen fråga; V3 anger att namnformen förekommer men fastställer inte hur den ska visas.
+
 ### Svar från D3-F1 och återstående delar
 
 | Fråga | Svar och kvarstående oklarhet |
 | --- | --- |
 | Svensk tid? | Ja, sommar och vinter; plocklista måndag 00.00. V1. Exakt gränsögonblick och tidsupplösning återstår. |
 | Postnummer med mellanslag? | Ja, 114 55 sparas som 11455. V2. Officiell nummerlista och övriga format återstår. |
-| Vilka namnformer förekommer? | Enordsnamn, dubbelnamn och flerdelade efternamn. V3. Exakt etikettformat återstår. |
+| Vilka namnformer förekommer? | Enordsnamn, dubbelnamn och flerdelade efternamn. V3. Enordsnamn: se det dokumenterade antagandet nedan. Flerdelade efternamn: exakt etikettformat är fortfarande öppet. |
 | Momsformel? | Belopp × 12 / 112. V4. Exakt halvt öre är fortfarande OSÄKER. |
 | Frakt vid två snabbkassar? | 0 kr vid 800 kr utan rabatt. V5. |
 | Hur hanteras allergier? | Endast för rätt packning enligt US-3.5; inte i loggar/testdata/fel meddelande enligt V6. Exakt packningsrepresentation och verifiering återstår. |

@@ -78,6 +78,7 @@ export const standardregister = new Kundregister();
  */
 export function etikett(kund: Kund): string {
   const [fornamn, ...resten] = kund.namn.split(' ');
+  if (resten.length === 0) return `${fornamn.toUpperCase()}, ${kund.postnummer}`;
   const efternamn = resten[resten.length - 1];
   return `${fornamn[0].toUpperCase()}. ${efternamn.toUpperCase()}, ${kund.postnummer}`;
 }

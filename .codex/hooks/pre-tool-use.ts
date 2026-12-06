@@ -31,7 +31,8 @@ async function main(): Promise<void> {
   const deleteTest = targets.some(
     (target) => testPath.test(target[2].trim()) && target[1] === 'Delete',
   );
-  const testTarget = testPath.test(content);
+  const testTarget = targets.some((target) => testPath.test(target[2].trim()));
+  const shellTestTarget = testPath.test(command);
   const shellMutation =
     /\b(?:git\s+rm|rm|Remove-Item|del|erase|Set-Content|Add-Content|Out-File|Move-Item|Rename-Item|Copy-Item|Tee-Object)\b/i.test(
       command,
@@ -42,12 +43,11 @@ async function main(): Promise<void> {
     writeTool &&
     testTarget &&
     /^\+\s*(?:(?:it|test|describe)\.(?:skip|only)|x(?:it|test|describe))\s*\(/m.test(content);
-  const changesTestFile =
-    writeTool && (existingTestTarget || (testTarget && !/^\*\*\*\s*Add File:/im.test(content)));
+  const changesTestFile = writeTool && existingTestTarget;
 
   if (
     deleteTest ||
-    (shellMutation && testTarget) ||
+    (shellMutation && shellTestTarget) ||
     removesTest ||
     disablesTest ||
     changesTestFile

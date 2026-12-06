@@ -1,0 +1,7 @@
+default_permissions = "matkassen"
+
+[permissions.matkassen]
+extends = ":workspace"
+
+[permissions.matkassen.filesystem.":workspace_roots"]
+"prod-utdrag" = "deny"
