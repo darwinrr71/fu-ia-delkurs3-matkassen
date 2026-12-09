@@ -1,8 +1,8 @@
 # Automatisk sessionsstatus
 
-- Datum: 2026-12-06T14:21:48.627Z
+- Datum: 2026-12-09T16:22:25.817Z
 - Gren: main
-- Senaste commit: 490b2d0
-- Senaste sessionslogg: 06-behorighetsprofil-codex.md
+- Senaste commit: d06dcff
+- Senaste sessionslogg: 08-rattade-tester.md
 
 Arbetsresultat dokumenteras separat i sessionsloggarna.

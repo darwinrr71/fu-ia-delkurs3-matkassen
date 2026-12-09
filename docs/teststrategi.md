@@ -134,6 +134,12 @@ F1:s beslutstabell besvarar att rabatt ges med VALKOMMEN20 vid första beställn
 
 Fyra separata svar redovisades av studenten. De är agentförslag, inte unika risker eller körda tester. De granskades mot V1–V8, krav och API. Ingen ytterligare skillkörning krävs för detta urval.
 
+## Överlevande mutant – medvetet accepterad risk
+
+Mutanten i `src/pris.ts:18` ändrar visningsnamnet Snabbkassen till en tom sträng. Mutanten påverkar kassans visningsnamn men inte prisberäkning, fraktberäkning eller beställningsberäkning.
+
+Enligt riskmatrisen R19 är riskvärdet 1. Felet är synligt och enkelt att rätta. Ett separat automatiserat test prioriteras därför inte i detta arbete. Den kvarvarande risken accepteras medvetet av studenten.
+
 ## Underlag i repot
 
 `docs/teststrategi.md`, `.agents/skills/testplan/SKILL.md`, `sessions/02-teststrategi.md`. Tidigare commit `fc1afed`; ny commit efter lokal kontroll. Mall sida 4 uppdateras efter installation.

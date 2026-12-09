@@ -5,6 +5,7 @@ export default tseslint.config(
   {
     ignores: [
       'node_modules',
+      'prod-utdrag/**',
       'reports',
       '.stryker-tmp',
       'test-results',

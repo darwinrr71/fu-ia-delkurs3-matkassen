@@ -1,3 +1,4 @@
+import { Fel } from '../../src/fel';
 import { describe, expect, test } from 'vitest';
 
 import { delsumma, frakt, hittaKasse, momsDel, rabatt, summera } from '../../src/pris';
@@ -10,11 +11,19 @@ describe('pris', () => {
   });
 
   test('noll kassar går inte att beställa', () => {
+    let fel: unknown;
+
     try {
       delsumma(vego, 0);
-    } catch (fel) {
-      expect(fel).toBeInstanceOf(Error);
+    } catch (fangatFel) {
+      fel = fangatFel;
     }
+
+    expect(fel).toBeInstanceOf(Fel);
+    expect(fel).toMatchObject({
+      kod: 'OGILTIGT_ANTAL',
+      status: 400,
+    });
   });
 
   test('20 procent rabatt på en vegokasse är 109,80 kr', () => {
@@ -33,6 +42,13 @@ describe('pris', () => {
 
   test('en beställning går att summera', () => {
     const summering = summera(vego, 1, 0);
-    expect(summering).toBeDefined();
+
+    expect(summering).toEqual({
+      delsummaOre: 54900,
+      rabattOre: 0,
+      fraktOre: 5900,
+      attBetalaOre: 60800,
+      momsOre: 6514,
+    });
   });
 });

@@ -5,5 +5,7 @@
     "configFile": "vitest.mutation.config.ts"
   },
   "mutate": ["src/pris.ts"],
+  "ignorePatterns": ["prod-utdrag", "prod-utdrag/**"],
+  "symlinkNodeModules": false,
   "reporters": ["clear-text", "progress", "html"]
 }
