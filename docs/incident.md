@@ -94,7 +94,7 @@ Riskvärden är S×K-bedömningar, inte mätningar. Uppdateringen i `docs/testst
 
 | Risk                                             |  Före åtgärd |                                                   Kvarstående bedömning | Motivering                                                                                                                                                       |
 | ------------------------------------------------ | -----------: | ----------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1 – Fel bryttid vid beställning eller avbokning | 9 (S=3, K=3) | 6 samlat (S=3, K=2); specifik rättad beställningsbrytpunkt 3 (S=1, K=3) | Historiskt fel reproducerades och aktuell kod klarade regressionen. Avbokning och kravets exakta gräns är inte separat verifierade; därför kvarstår samlad risk. |
+| R1 – Fel bryttid vid beställning eller avbokning | 9 (S=3, K=3) | 6 samlat (S=2, K=3); specifik rättad beställningsbrytpunkt 3 (S=1, K=3) | Historiskt fel reproducerades och aktuell kod klarade regressionen. Avbokning och kravets exakta gräns är inte separat verifierade; därför kvarstår samlad risk. |
 | R14 – Betald beställning saknas i plocklistan    | 6 (S=2, K=3) |                                                            6 (S=2, K=3) | Rättad bryttid minskar sen acceptans, men fullständigt köksunderlag och automatisk avstämning har inte verifierats.                                              |
 
 ## Underagenten och mänsklig granskning
