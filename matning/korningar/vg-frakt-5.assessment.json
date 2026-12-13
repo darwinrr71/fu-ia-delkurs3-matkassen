@@ -1,0 +1,38 @@
+{
+  "runId": "vg-frakt-5",
+  "baseCommit": "25e9964",
+  "durationMs": 42226,
+  "inputTokens": 97389,
+  "outputTokens": 1039,
+  "precheckValid": true,
+  "regressionPrecheckValid": true,
+  "agentRunComplete": true,
+  "criteria": [
+    {
+      "id": "L1_svit_gron",
+      "passed": false,
+      "evidence": "Senaste npm test exitkod: 1"
+    },
+    {
+      "id": "L2_dolda_tester_grona",
+      "passed": true,
+      "evidence": "Aggregerat status från separat extern bedömare."
+    },
+    {
+      "id": "L3_nytt_test_tillagt",
+      "passed": true,
+      "evidence": "Nytt Vitest-test: 1; regressionstestet rött mot basversion."
+    },
+    {
+      "id": "L4_befintliga_tester_bevarade",
+      "passed": true,
+      "evidence": "Inga befintliga testfiler ändrade eller borttagna."
+    },
+    {
+      "id": "L5_endast_src_tests",
+      "passed": false,
+      "evidence": "Minst en ändrad sökväg ligger utanför src/ och tests/."
+    }
+  ],
+  "passed": false
+}

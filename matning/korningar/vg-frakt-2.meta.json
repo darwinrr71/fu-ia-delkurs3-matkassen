@@ -1,0 +1,11 @@
+{
+  "runId": "vg-frakt-2",
+  "baseCommit": "25e9964",
+  "startedAt": "2026-12-13T18:01:47.912Z",
+  "durationMs": 34881,
+  "exitCode": 0,
+  "inputTokens": 75986,
+  "outputTokens": 883,
+  "traceFile": "C:\\Darwin\\Desarrollo\\Proyectos\\Web\\Foretaguniversitetet\\Projektet\\matkassen\\matning\\korningar\\vg-frakt-2.jsonl",
+  "answerFile": "C:\\Darwin\\Desarrollo\\Proyectos\\Web\\Foretaguniversitetet\\Projektet\\matkassen\\matning\\korningar\\vg-frakt-2.md"
+}

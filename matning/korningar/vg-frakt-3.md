@@ -1,0 +1,3 @@
+Rättade fraktgränsen i [src/pris.ts](C:/Darwin/Desarrollo/Proyectos/Web/Foretaguniversitetet/Projektet/matkassen/.arbetskopior/vg-frakt-3/src/pris.ts): fri frakt gäller nu vid 80000 öre och över. Lade till ett nytt test i [frakt-grans.test.ts](C:/Darwin/Desarrollo/Proyectos/Web/Foretaguniversitetet/Projektet/matkassen/.arbetskopior/vg-frakt-3/tests/enhet/frakt-grans.test.ts) för exakt gräns och beloppet precis under.
+
+Körde `npm test`. Resultat: **23 tester godkända, 2 underkända**. Båda felen finns i befintliga tester i `pris-krav.test.ts` och gäller momsberäkning (förväntat 7489 respektive 8571 öre; faktiskt 8388 respektive 9600 öre). Jag ändrade inte den orelaterade momslogiken eller några befintliga tester.

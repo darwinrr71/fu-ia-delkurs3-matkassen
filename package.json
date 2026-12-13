@@ -20,6 +20,8 @@
     "upprepa": "tsx verktyg/upprepa.ts",
     "logg": "tsx verktyg/logg.ts",
     "matning": "tsx verktyg/matning.ts",
+    "matning:bedom-testplan": "tsx matning/bedom-testplan.ts",
+    "matning:bedom-rattning": "tsx matning/bedom-rattning.ts",
     "spar": "tsx verktyg/spar.ts"
   },
   "devDependencies": {

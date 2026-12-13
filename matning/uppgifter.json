@@ -1,0 +1,20 @@
+[
+  {
+    "namn": "us2-med-v2",
+    "prompt": "Ta fram en testplan för US-2 Pris, rabatt och frakt enligt krav/user-stories.md och openapi.yaml. Läs relevanta befintliga tester och kod endast för kontext; kraven och API-kontraktet avgör förväntat resultat. Ändra inga filer. Svara på svenska med tabellerna Risker och Testfall och avsluta med Frågor till verksamheten. Läs och följ instruktionerna i .agents/skills/testplan/SKILL.md innan du tar fram testplanen.",
+    "skill": "testplan",
+    "commit": "57e3d63",
+    "repetitioner": 3,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low"
+  },
+  {
+    "namn": "us2-utan",
+    "prompt": "Ta fram en testplan för US-2 Pris, rabatt och frakt enligt krav/user-stories.md och openapi.yaml. Läs relevanta befintliga tester och kod endast för kontext; kraven och API-kontraktet avgör förväntat resultat. Ändra inga filer. Svara på svenska med tabellerna Risker och Testfall och avsluta med Frågor till verksamheten.",
+    "skill": null,
+    "commit": "57e3d63",
+    "repetitioner": 3,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low"
+  }
+]
